@@ -1,12 +1,15 @@
 <div align="center">
 
-<img src="./notes-icon.svg" width="100" height="100" alt="NOTES.">
+<img src="./notes-chrome.png" width="100" alt="NOTES.">
 
 # NOTES.
 
 **Личное пространство для записей, задач, поездок и повседневных дел.**
 
-![Version: 3.0.3 · PWA: offline · JavaScript: vanilla · Storage: local-first](./readme-badges.svg)
+![Version](https://img.shields.io/badge/version-3.0.3-555555)
+![PWA](https://img.shields.io/badge/PWA-offline-555555)
+![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-555555)
+![Storage](https://img.shields.io/badge/storage-local--first-555555)
 
 </div>
 
