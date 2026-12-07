@@ -1,0 +1,7 @@
+// NOTES. — trash
+function extras(){db.trash??=[];db.places??=[];db.expenses??=[];db.homePrefs??={favorites:true,recent:true};}
+function trashItem(kind,x){extras();db.trash.push({kind,item:x,at:Date.now()});}
+function removeItem(kind,id){if(!['notes','folders','tasks'].includes(kind)||importing)return false;if(kind==='notes'&&id===editing&&(recorder||voicePending||mediaWriting)){alert('Сначала заверши запись или обработку вложений');return false}const x=db[kind].find(x=>x.id===id);if(!x)return;return commitData(()=>{trashItem(kind,x);db[kind]=db[kind].filter(x=>x.id!==id);if(kind==='tasks')db.received=[...new Set([...db.received,id])];},{quiet:true})}
+function trashView(){extras();extraDialog('Корзина',db.trash.map((t,i)=>'<div class="item"><div class="grow">'+esc(t.item.title||t.item.text||'Без названия')+'<div class="muted">'+new Date(t.at).toLocaleDateString('ru')+'</div></div><button onclick="restoreTrash('+i+')">↶</button></div>').join('')||'<p class="muted">Пусто</p>')}
+function restoreTrash(i){const t=db.trash[i];if(!t||db[t.kind].some(x=>x.id===t.item.id))return;if(!commitData(()=>{if(t.item.parent&&!db.folders.some(f=>f.id===t.item.parent))t.item.parent=null;db[t.kind].push(t.item);db.trash.splice(i,1);},{quiet:true}))return;trashView();render()}
+function purgeTrash(){if(!storageCurrent()||saveFailed||importing||document.querySelector('dialog[open]'))return;extras();if(commitData(()=>{db.trash=db.trash.filter(t=>Date.now()-t.at<30*86400000)},{quiet:true,skipUnchanged:true}))cleanupAttachments()}
