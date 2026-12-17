@@ -2,15 +2,15 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.join(__dirname,'..'),html=fs.readFileSync(path.join(root,'index.html'),'utf8'),asset=html.match(/href="(styles\/[^"]+\.css)"/)[1],css=fs.readFileSync(path.join(root,asset),'utf8'),shell=fs.readFileSync(path.join(root,html.match(/src="(app\/shell-v\d+\.js)"/)[1]),'utf8');
 const frames=css.match(/@keyframes startupCaretSequence\{(.*?)\}\}@/s)[1]+'}';
-assert.match(frames,/34%\{left:100%;opacity:1\}/);
-assert.match(frames,/5\.666667%\{left:20%;opacity:1\}/);
-assert.match(css,/\.startupWord\.ready \.startupCaret\{animation:startupCaretSequence 1\.8s steps\(1,end\) both!important\}/);
+assert.match(frames,/38\.25%\{left:100%;opacity:1\}/);
+assert.match(frames,/6\.375%\{left:20%;opacity:1\}/);
+assert.match(css,/\.startupWord\.ready \.startupCaret\{animation:startupCaretSequence 1\.6s steps\(1,end\) both!important\}/);
 console.log('PASS single sequence preserves original typing movement');
-const phases=[...frames.matchAll(/([\d.]+)%\{left:100%;opacity:(\d)/g)].map(m=>[Math.round(+m[1]*18),+m[2]]);
-assert.deepEqual(phases,[[612,1],[850,0],[1050,1],[1250,0],[1450,1],[1650,1],[1800,0]]);
-assert.match(frames,/91\.666667%\{left:100%;opacity:1;animation-timing-function:ease-out\}100%\{left:100%;opacity:0;visibility:hidden\}/);
+const phases=[...frames.matchAll(/([\d.]+)%\{left:100%;opacity:(\d)/g)].map(m=>[Math.round(+m[1]*16),+m[2]]);
+assert.deepEqual(phases,[[612,1],[850,0],[1150,1],[1450,1],[1600,0]]);
+assert.match(frames,/90\.625%\{left:100%;opacity:1;animation-timing-function:ease-out\}100%\{left:100%;opacity:0;visibility:hidden\}/);
 assert.match(css,/@media\(prefers-reduced-motion:reduce\)\{\.startupWord>span\{opacity:1!important\}\.startupCaret\{display:none!important\}/);
-console.log('PASS two 200ms blinks, 150ms fade, final hidden visibility, reduced motion');
+console.log('PASS one 300ms off/on blink, 150ms fade, final hidden visibility, reduced motion');
 function startup(){
  let removed=0,ready=0,unbooted=0,listener,timeout,delay,cleared=false;
  const caret={remove(){removed++},addEventListener(n,fn){assert.equal(n,'animationend');listener=fn}};
