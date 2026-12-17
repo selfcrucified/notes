@@ -1,0 +1,5 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const root=path.join(__dirname,'..'),html=fs.readFileSync(path.join(root,'index.html'),'utf8'),asset=html.match(/href="(styles\/[^\"]+\.css)"/)[1],css=fs.readFileSync(path.join(root,asset),'utf8');
+const typing=css.match(/@keyframes typingCursor\{(.*?)\}\}@/s)[1];assert.ok(typing.includes('72%,100%{left:100%;opacity:1'));assert.ok(typing.includes('12%{left:20%}'));console.log('PASS original .85s typing stays at the end of the word');
+const phases=[...css.match(/@keyframes cursorBlink\{(.*?)\}\}@/s)[1].matchAll(/(\d+)%\{opacity:(\d)/g)].map(m=>[+m[1],+m[2]]);assert.deepEqual(phases,[[0,0],[25,1],[50,0],[75,1],[100,0]]);assert.match(css,/\.startupWord\.ready \.startupCaret\{animation:typingCursor \.85s steps\(1,end\) both,cursorBlink \.8s steps\(1,end\) \.85s forwards!important\}/);assert.match(css,/@media\(prefers-reduced-motion:reduce\)\{\.startupWord>span\{opacity:1!important\}\.startupCaret\{display:none!important\}/);console.log('PASS two complete blinks, then stays hidden; reduced motion preserved');
