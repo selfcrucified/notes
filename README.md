@@ -4,7 +4,9 @@
 
 # NOTES.
 
-**Личное пространство для записей, задач, поездок и повседневных дел.**
+**A local-first workspace for notes, tasks and personal logs.**
+
+HX Bureau · HX Noire
 
 ![Version](https://img.shields.io/badge/version-3.0.23-555555)
 ![PWA](https://img.shields.io/badge/PWA-offline-555555)
