@@ -1,0 +1,7 @@
+/* The original top edge of the bottom navigation is Shunt's floor. */
+:root{--shunt-track-h:60px}
+#nav{overflow:visible}
+#shunt-track{position:absolute;display:block;left:0;top:0;width:100%;height:var(--shunt-track-h);transform:translateY(-100%);pointer-events:none;z-index:1;contain:strict}
+#shunt-track[hidden]{display:none}
+html.shunt-visible:not(.keyboardOpen) main:not(.settings-page){padding-bottom:calc(var(--nav-h) + 24px + var(--shunt-track-h))}
+@media(max-height:420px){:root{--shunt-track-h:44px}}
