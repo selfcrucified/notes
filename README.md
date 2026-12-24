@@ -14,7 +14,7 @@ HX Bureau · HX Noire
 </picture>
 
 
-![Version](https://img.shields.io/badge/version-3.0.23-555555)
+![Version](https://img.shields.io/badge/version-3.0.24-555555)
 ![PWA](https://img.shields.io/badge/PWA-offline-555555)
 ![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-555555)
 ![Storage](https://img.shields.io/badge/storage-local--first-555555)
