@@ -1,0 +1,15 @@
+/* The original top edge of the bottom navigation is Shunt's floor. */
+:root{--shunt-track-h:60px}
+#nav{overflow:visible}
+#shunt-track{position:absolute;display:block;left:0;top:0;width:100%;height:var(--shunt-track-h);transform:translateY(-100%);pointer-events:none;z-index:1;contain:strict}
+#shunt-track[hidden]{display:none}
+html.shunt-visible:not(.keyboardOpen) main:not(.settings-page){padding-bottom:calc(var(--nav-h) + 24px + var(--shunt-track-h))}
+@media(max-height:420px){:root{--shunt-track-h:44px}}
+/* Only the seated cat has a touch target, not the entire animation strip. */
+#nav #shunt-hit{position:absolute;top:0;right:max(9px,calc(var(--shunt-track-h)*.16));transform:translateY(-100%);height:var(--shunt-track-h);width:calc(var(--shunt-track-h)*.923);min-height:0;min-width:0;max-width:none;display:block;padding:0;margin:0;border:0;border-radius:8px;background:transparent;box-shadow:none;z-index:2;touch-action:manipulation;cursor:pointer}
+#nav #shunt-hit[hidden]{display:none}
+#nav #shunt-hit:active{transform:translateY(-100%);background:transparent}
+#nav #shunt-hit:focus-visible{outline:1px solid var(--accent,#DC646E);outline-offset:1px}
+/* A neutral accessible hit area, independent of all themed button effects. */
+#nav #shunt-hit,#nav #shunt-hit:active,#nav #shunt-hit:hover,#nav #shunt-hit:focus{appearance:none;-webkit-appearance:none;-webkit-tap-highlight-color:transparent;background:none!important;box-shadow:none!important;border:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;outline:none!important;user-select:none;-webkit-user-select:none}
+#nav #shunt-hit:focus-visible:not([data-pointer]){outline:1px solid var(--accent,#DC646E)!important;outline-offset:1px}
