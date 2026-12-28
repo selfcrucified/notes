@@ -7,8 +7,8 @@ assert.match(frames,/5\.666667%\{left:20%;opacity:1\}/);
 assert.match(css,/\.startupWord\.ready \.startupCaret\{animation:startupCaretSequence 1\.8s steps\(1,end\) both!important\}/);
 console.log('PASS single sequence preserves original typing movement');
 const phases=[...frames.matchAll(/([\d.]+)%\{left:100%;opacity:(\d)/g)].map(m=>[Math.round(+m[1]*18),+m[2]]);
-assert.deepEqual(phases,[[612,1],[850,0],[1150,1],[1450,1],[1800,0]]);
-assert.match(frames,/80\.555556%\{left:100%;opacity:1;animation-timing-function:ease-out\}100%\{left:100%;opacity:0;visibility:hidden\}/);
+assert.deepEqual(phases,[[612,1],[850,0],[1150,1],[1450,1],[1500,0],[1800,0]]);
+assert.match(frames,/80\.555556%\{left:100%;opacity:1\}83\.333333%\{left:100%;opacity:0;visibility:hidden\}100%\{left:100%;opacity:0;visibility:hidden\}/);
 assert.match(css,/@media\(prefers-reduced-motion:reduce\)\{\.startupWord>span\{opacity:1!important\}\.startupCaret\{display:none!important\}/);
 console.log('PASS one 300ms off/on blink, 350ms fade, final hidden visibility, reduced motion');
 function startup(){
