@@ -1,9 +1,11 @@
+[Reading 47 lines from start (total: 47 lines, 0 remaining)]
+
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const root=path.join(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const html=read('index.html'),sw=read('sw.js'),main=read('app/main-v16.js'),css=read('styles/shunt-v3.css'),rig=read('app/shunt-v5.js');
-assert.match(html,/notes-build" content="3\.0\.29"/);
-assert.match(sw,/BUILD="3\.0\.29",CACHE='notes-v329'/);
+assert.match(html,/notes-build" content="3\.0\.34"/);
+assert.match(sw,/BUILD="3\.0\.34",CACHE='notes-v334'/);
 assert.doesNotMatch(main,/shunt-idle/);
 for(const p of ['app/shunt-v5.js','styles/shunt-v3.css']){
  assert.ok(html.includes('"'+p+'"'));assert.ok(sw.includes('"'+p+'"'));
@@ -45,3 +47,5 @@ const ctx=new Proxy({save(){stack++},restore(){stack--;assert.ok(stack>=0)},draw
 const images={sit:{},makeCanvas:()=>({width:0,height:0,getContext:()=>ctx})};for(let f=0;f<Math.floor((TOTAL+13)*60);f++){drawTrack(ctx,images,f/60,390,60,false,f/60-4.5);assert.equal(stack,0)}
 const n=imagesDrawn;drawTrack(ctx,{sit:{}},TOTAL,390,60,true);assert.equal(imagesDrawn,n+1);
 console.log('PASS Shunt smooth acceleration/deceleration, articulated seat, 60 Hz render, idle, static fallback and offline manifest');
+
+[executed on device: Dude (017d8407-7354-481f-a185-f732abc610b9)]
