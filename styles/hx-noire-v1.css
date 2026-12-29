@@ -1,4 +1,3 @@
-@import url("../design-system/tokens.css");
 @font-face{font-family:"Inter HX";src:url("../assets/InterVariable.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
 html,body{background:var(--bg)!important;color:var(--ink)!important;font-family:"Inter HX",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;font-feature-settings:"cv11","ss01";transition:background-color var(--hx-motion-control) ease,color var(--hx-motion-control) ease}
 main{background:transparent!important;color:var(--ink)}

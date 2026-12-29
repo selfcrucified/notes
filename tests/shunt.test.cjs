@@ -2,8 +2,8 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const root=path.join(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const html=read('index.html'),sw=read('sw.js'),main=read('app/main-v16.js'),css=read('styles/shunt-v3.css'),rig=read('app/shunt-v5.js');
-assert.match(html,/notes-build" content="3\.0\.37"/);
-assert.match(sw,/BUILD="3\.0\.37",CACHE='notes-v337'/);
+assert.match(html,/notes-build" content="3\.0\.38"/);
+assert.match(sw,/BUILD="3\.0\.38",CACHE='notes-v338'/);
 assert.doesNotMatch(main,/shunt-idle/);
 for(const p of ['app/shunt-v5.js','styles/shunt-v3.css']){
  assert.ok(html.includes('"'+p+'"'));assert.ok(sw.includes('"'+p+'"'));
