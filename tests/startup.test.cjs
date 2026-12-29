@@ -4,7 +4,7 @@ const root=path.join(__dirname,'..'),html=fs.readFileSync(path.join(root,'index.
 const frames=css.match(/@keyframes startupCaretSequence\{(.*?)\}\}@/s)[1]+'}';
 assert.match(frames,/34%\{left:100%;opacity:1\}/);
 assert.match(frames,/5\.666667%\{left:20%;opacity:1\}/);
-assert.match(css,/\.startupWord\.ready \.startupCaret\{animation:startupCaretSequence 1\.8s steps\(1,end\) both!important\}/);
+assert.match(css,/\.startupWord\.ready \.startupCaret\{animation:startupCaretSequence var\(--hx-motion-startup\) steps\(1,end\) both!important\}/);
 console.log('PASS single sequence preserves original typing movement');
 const phases=[...frames.matchAll(/([\d.]+)%\{left:100%;opacity:(\d)/g)].map(m=>[Math.round(+m[1]*18),+m[2]]);
 assert.deepEqual(phases,[[612,1],[850,0],[1150,1],[1450,1],[1500,0],[1800,0]]);
