@@ -12,3 +12,11 @@ assert.ok(unified.startsWith('@import url("../design-system/tokens.css");'));
 assert.ok(tokens.includes('--hx-bg:#050505')&&tokens.includes('--hx-bg:#F2F2F2'));
 console.log('PASS NOTES consumes the canonical shared HX Noire token sheet');
 const lum=h=>{const rgb=h.match(/\w{2}/g).map(x=>parseInt(x,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722},contrast=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);assert.match(block('light'),/color-scheme:light/);for(const c of ['171717','606060','9D404A'])for(const b of ['F2F2F2','FFFFFF','E4E4E4'])assert.ok(contrast(c,b)>=4.5,`${c} on ${b}: ${contrast(c,b)}`);assert.ok(css.includes(':root[data-theme=light] dialog:not(.photoDialog){color:var(--ink)}'));console.log('PASS light theme text, muted and deep-red colors contrast with surfaces');
+
+const logo=fs.readFileSync(path.join(root,'notes-icon.svg'),'utf8');
+assert.match(logo,/viewBox="0 0 1024 1024"/);
+assert.match(logo,/<rect[^>]+fill="#050505"/);
+assert.match(logo,/<path[^>]+fill="#F5F5F5"/);
+assert.match(logo,/<circle cx="817\.288591" cy="740" r="82" fill="#DC646E"/);
+console.log('PASS NOTES mark follows the shared HX Noire canvas, palette and dot geometry');
+
