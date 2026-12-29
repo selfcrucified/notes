@@ -17,8 +17,11 @@ nav button{background:transparent!important;color:var(--muted)!important;border-
 .tripcard.car{border-left-color:var(--accent)!important}.tripcard.moto{border-left-color:var(--info)!important}
 .tripduration{background:var(--raised)!important;color:var(--ink)!important}
 #quick{background:var(--quick)!important;border-color:var(--line)!important;color:var(--ink)!important}
-dialog{background:var(--panel)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:var(--hx-radius-dialog)!important;box-shadow:0 18px 50px #0005}
-dialog[open]{animation:hxDialogIn var(--hx-motion-dialog) var(--hx-ease-enter) both}dialog::backdrop{background:#0009;animation:hxBackdropIn 180ms ease both}
+dialog{background:var(--panel)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:var(--hx-radius-dialog)!important;box-shadow:0 18px 50px #0005;opacity:0;transform:translateY(10px) scale(.985);transition:opacity var(--hx-motion-dialog) var(--hx-ease-enter),transform var(--hx-motion-dialog) var(--hx-ease-enter),display var(--hx-motion-dialog) allow-discrete,overlay var(--hx-motion-dialog) allow-discrete}
+dialog[open]{opacity:1;transform:none;animation:hxDialogIn var(--hx-motion-dialog) var(--hx-ease-enter) both}
+dialog::backdrop{background:#0009;opacity:0;transition:opacity 180ms ease}
+dialog[open]::backdrop{opacity:1;animation:hxBackdropIn 180ms ease both}
+@starting-style{dialog[open]{opacity:0;transform:translateY(10px) scale(.985)}dialog[open]::backdrop{opacity:0}}
 .view,.page,.settings-page{animation:hxScreenIn var(--hx-motion-screen) var(--hx-ease-enter) both}
 @keyframes hxScreenIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @keyframes hxDialogIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
